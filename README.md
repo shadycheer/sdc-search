@@ -21,6 +21,8 @@ server/   中间层：零依赖的 Node 程序（Node 24 直接跑 TypeScript）
 
 ## 开发
 
+界面用的组件库 `@shadycheer/sdc-ui` 目前是私有仓库，没有权限的话装不上依赖，只能看代码。
+
 ```bash
 pnpm install
 pnpm dev      # 界面 http://localhost:5174，中间层 :13200，用录下来的样例数据
@@ -31,7 +33,7 @@ pnpm test     # 中间层的测试
 想连真实的后端：先开一条到服务器的隧道，再带上 `UPSTREAM` 启动。
 
 ```bash
-ssh -N -L 127.0.0.1:18899:127.0.0.1:8888 tencent2-tail
+ssh -N -L 127.0.0.1:18899:127.0.0.1:8888 你的服务器
 ```
 
 ```bash
@@ -40,8 +42,19 @@ UPSTREAM=http://127.0.0.1:18899 pnpm dev
 
 查别名要访问维基数据。连不出去的机器上，给 Node 设 `NODE_USE_ENV_PROXY=1` 和 `HTTPS_PROXY`，或者设 `ALIASES=off` 关掉。
 
+## 部署
+
+服务器上跑三样东西：上游盘搜后端、这个中间层（只听本机）、一个反向代理（负责 HTTPS、登录，把 `/api/*` 转给中间层，其余当静态文件）。
+
+第一次：建一个服务账号，照 `deploy/sdc-search.env.example` 写 `/etc/sdc-search.env`，装上 `deploy/sdc-search.service`。之后每次：
+
+```bash
+DEPLOY_HOST=你的服务器 DEPLOY_SITE=https://你的域名 pnpm deploy
+```
+
+脚本会先跑检查和测试，上传成一个新版本再切换；中间层没起来或公网检查不过，会自动切回上一个版本。
+
 ## 还没做
 
-- 部署脚本和线上配置（计划地址 search.mmjn.cn）。
 - 链接有效性检查（先做夸克）。
 - 中英文切换。

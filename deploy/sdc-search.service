@@ -1,0 +1,18 @@
+[Unit]
+Description=SDC Search middle layer (loopback only, behind Caddy and the mmjn gate)
+After=network.target
+
+[Service]
+User=sdc-search
+Group=sdc-search
+EnvironmentFile=/etc/sdc-search.env
+ExecStart=/usr/local/bin/node /opt/sdc-search/current/server/src/main.ts
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

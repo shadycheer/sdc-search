@@ -7,7 +7,8 @@
     "dev": "node server/dev.ts & pnpm --filter web dev",
     "check": "biome check . && tsc -p server && pnpm --filter web exec tsc --noEmit",
     "test": "node --test server/test/*.test.ts",
-    "build": "pnpm --filter web build"
+    "build": "pnpm --filter web build",
+    "deploy": "scripts/deploy.sh"
   },
   "engines": {
     "node": ">=22.18"
