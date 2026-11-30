@@ -24,11 +24,14 @@ interface Entity {
 }
 
 export function wikidata(fetcher: typeof fetch = fetch): Aliases {
-  const get = async (query: string, signal: AbortSignal) => {
+  const once = async (query: string, signal: AbortSignal) => {
     const res = await fetcher(`${API}&${query}`, { signal, headers: { 'user-agent': 'sdc-search/0.1 (self-hosted search)' } });
     if (!res.ok) throw new Error(`wikidata ${res.status}`);
     return res.json();
   };
+  // 经代理访问时连接偶尔会断，断了马上再试一次；被对方拒绝（比如限流）就不试了
+  const get = (query: string, signal: AbortSignal) =>
+    once(query, signal).catch((e: unknown) => (e instanceof TypeError && !signal.aborted ? once(query, signal) : Promise.reject(e)));
   return async (title, signal) => {
     const lang = /[一-鿿]/.test(title) ? 'zh' : 'en';
     const found = (await get(
@@ -52,7 +55,7 @@ export function wikidata(fetcher: typeof fetch = fetch): Aliases {
 }
 
 /** 给查别名加上缓存和时限：同一个片名一天内只查一次，超过时限就不等了。 */
-export function cached(inner: Aliases, { ttl = 86_400_000, timeout = 2500, max = 500 } = {}): (title: string) => Promise<string[]> {
+export function cached(inner: Aliases, { ttl = 86_400_000, timeout = 6000, max = 500 } = {}): (title: string) => Promise<string[]> {
   const cache = new Map<string, { at: number; names: string[] }>();
   return async (title) => {
     const key = title.trim().toLowerCase();

@@ -113,6 +113,17 @@ test('别名：只取影视作品的另一种语言的名字，同名的不要',
   assert.deepEqual(await wikidata(async () => Response.json({ search: [] }))('xyz', AbortSignal.timeout(1000)), []);
 });
 
+test('别名：连接断了会再试一次，被拒绝不重试', async () => {
+  let n = 0;
+  const flaky: typeof fetch = async () => (++n === 1 ? Promise.reject(new TypeError('fetch failed')) : Response.json({ search: [] }));
+  assert.deepEqual(await wikidata(flaky)('x', AbortSignal.timeout(1000)), []);
+  assert.equal(n, 2);
+  n = 0;
+  const limited: typeof fetch = async () => (n++, new Response('', { status: 429 }));
+  await assert.rejects(() => wikidata(limited)('x', AbortSignal.timeout(1000)));
+  assert.equal(n, 1);
+});
+
 test('别名查询有缓存；出错当作没有别名，而且不缓存', async () => {
   let n = 0;
   const get = cached(async () => (++n === 1 ? Promise.reject(new Error('down')) : ['Dune']));

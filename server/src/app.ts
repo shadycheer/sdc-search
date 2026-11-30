@@ -25,10 +25,9 @@ export interface SearchResult {
 
 export function createApp({ sources, aliases, timeout = 45_000, log = console.log }: Options) {
   async function search(query: string): Promise<SearchResult> {
-    const also = aliases ? await aliases(query) : [];
     const failed = new Set<string>();
-    const batches = await Promise.all(
-      [query, ...also].flatMap((kw) =>
+    const run = (kw: string) =>
+      Promise.all(
         sources.map((s) =>
           s.search(kw, AbortSignal.timeout(timeout)).catch((e: unknown) => {
             failed.add(s.name);
@@ -36,8 +35,10 @@ export function createApp({ sources, aliases, timeout = 45_000, log = console.lo
             return [];
           }),
         ),
-      ),
-    );
+      );
+    // 查别名和搜原名同时进行，互不耽误；别名查到了再用它补搜一轮
+    const [first, also] = await Promise.all([run(query), aliases ? aliases(query) : []]);
+    const batches = [...first, ...(await Promise.all(also.map(run))).flat()];
     const items = merge(batches.flat(), query, also);
     const count = new Map<string, number>();
     for (const it of items) count.set(it.type, (count.get(it.type) ?? 0) + 1);
