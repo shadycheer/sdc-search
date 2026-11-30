@@ -1,0 +1,144 @@
+/* SDC Search 自己的排版；颜色、字体、组件样式都来自 SDC UI */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--sdc-line);
+}
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 20px 96px;
+}
+.page--home {
+  padding-top: 18vh;
+}
+.page--home .nav {
+  border-bottom: 0;
+}
+.brand {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.brand .sdc-lead {
+  margin: 0;
+  font-family: var(--sdc-font-mono);
+  font-size: 14px;
+}
+.search {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.search .sdc-field {
+  flex: 1;
+  min-width: 0;
+}
+.search .sdc-btn {
+  height: 44px;
+  padding: 0 22px;
+}
+.loading,
+.summary {
+  margin: 24px 0 0;
+  color: var(--sdc-soft);
+  font-size: 14px;
+}
+.summary + .sdc-notice {
+  margin-top: 12px;
+}
+.filter {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+.filter .sdc-seg__btn {
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.hits {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 1px solid var(--sdc-line);
+  background: var(--sdc-surface);
+}
+.hit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+}
+.hit + .hit {
+  border-top: 1px solid var(--sdc-line);
+}
+.hit__main {
+  flex: 1;
+  min-width: 0;
+}
+.hit__title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.hit__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--sdc-faint);
+}
+.hit__pwd {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.hit__pwd b {
+  font-family: var(--sdc-font-mono);
+  font-weight: 500;
+  color: var(--sdc-ink);
+}
+.hit__pwd:hover {
+  color: var(--sdc-ink);
+}
+.hit__acts {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+.empty {
+  margin-top: 40px;
+}
+.empty p {
+  margin: 0 0 6px;
+}
+
+@media (max-width: 560px) {
+  .page--home {
+    padding-top: 10vh;
+  }
+  .hit {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .hit__acts {
+    justify-content: flex-end;
+  }
+}

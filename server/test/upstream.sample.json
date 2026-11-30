@@ -1,0 +1,258 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "total": 32,
+    "merged_by_type": {
+      "xunlei": [
+        {
+          "url": "https://pan.xunlei.com/s/VP5v7RVqMfp2_skQ1V4x_V2bA1?pwd=g84w",
+          "password": "",
+          "note": "沙丘 Dune (1984)",
+          "datetime": "2026-11-08T20:31:22Z",
+          "source": "plugin:susu"
+        },
+        {
+          "url": "https://pan.xunlei.com/s/VP5v9264hUS5d_oqX-pdjDE4A1?pwd=dxvu",
+          "password": "",
+          "note": "沙丘之子 Children of Dune (2003)",
+          "datetime": "2026-11-08T20:38:05Z",
+          "source": "plugin:susu"
+        },
+        {
+          "url": "https://pan.xunlei.com/s/VP5v5te1gVT_ohZXAnwKENeuA1?pwd=qq6k",
+          "password": "",
+          "note": "沙丘 1-2部 Dune (2021/2024)",
+          "datetime": "2024-03-06T21:35:02Z",
+          "source": "plugin:susu"
+        },
+        {
+          "url": "https://pan.xunlei.com/s/VP5vFG4mZRumchzScYHb_P1EA1?pwd=egxw",
+          "password": "",
+          "note": "沙丘：预言 Dune: Prophecy (2024)",
+          "datetime": "2024-11-18T14:34:46Z",
+          "source": "plugin:susu"
+        }
+      ],
+      "magnet": [
+        {
+          "url": "magnet:?xt=urn:btih:133DC54E275940BE6A77943EFBFC6001BF5A14D5",
+          "password": "",
+          "note": "沙丘：预言-Dune Prophecy 2024 Season 1 Complete 1080p WEB-DL x264 [i_c][5.8G]",
+          "datetime": "2025-07-02T00:00:00Z",
+          "source": "plugin:clxiong"
+        },
+        {
+          "url": "magnet:?xt=urn:btih:F20649430931D862F3FCE8785EF37B116776166E",
+          "password": "",
+          "note": "沙丘：预言-Dune.Prophecy.Season.1.COMPLETE.1080p.MAX.WEB-DL.x264.ESubs.[5.4GB].[MP4].[S01.Full]-[y2flix][5.3G]",
+          "datetime": "2025-07-02T00:00:00Z",
+          "source": "plugin:clxiong"
+        },
+        {
+          "url": "magnet:?xt=urn:btih:b1caf2a9c5cabc705b056c06dc5365f1eaf4c098",
+          "password": "",
+          "note": "沙丘2-Dune.Part.Two.2024.1080p.WEBRip.1600MB.DD5.1.x264-GalaxyRG[TGx][1.6G]",
+          "datetime": "2024-12-26T00:00:00Z",
+          "source": "plugin:clxiong"
+        },
+        {
+          "url": "magnet:?xt=urn:btih:E70ED0EFB1607F53B8CE4477795FE7979AB6BBB8",
+          "password": "",
+          "note": "沙丘：预言-Dune.Prophecy.S01.1080p.AMZN.WEB-DL.H.264-EniaHD[22G]",
+          "datetime": "2025-07-02T00:00:00Z",
+          "source": "plugin:clxiong"
+        },
+        {
+          "url": "magnet:?xt=urn:btih:628E3B0024ACB40D7E4B5E99762F2EEB976269D8",
+          "password": "",
+          "note": "沙丘：预言-Dune꞉ Prophecy (2024) S01 (1080p BluRay x265 10bit EAC3 Atmos 5.1 Ghost)[22G]",
+          "datetime": "2025-07-02T00:00:00Z",
+          "source": "plugin:clxiong"
+        },
+        {
+          "url": "magnet:?xt=urn:btih:8012AF61DA8DC36D6E883ADD25336F2E1C42A514",
+          "password": "",
+          "note": "佐杜洛夫斯基的沙丘-Jodorowskys.Dune.2013.1080p.BluRay.x264-ROVERS",
+          "datetime": "2023-05-28T00:00:00Z",
+          "source": "plugin:clxiong"
+        }
+      ],
+      "mobile": [
+        {
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8LeGygsVam",
+          "password": "",
+          "note": "沙丘 Dune (1984)",
+          "datetime": "2026-11-08T20:31:22Z",
+          "source": "plugin:susu"
+        },
+        {
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8CS96ERMgl",
+          "password": "",
+          "note": "沙丘之子 Children of Dune (2003)",
+          "datetime": "2026-11-08T20:38:05Z",
+          "source": "plugin:susu"
+        },
+        {
+          "url": "https://yun.139.com/shareweb/#/w/i/2yA8LGJzeDSf4",
+          "password": "",
+          "note": "沙丘 1-2部 Dune (2021/2024)",
+          "datetime": "2024-03-06T21:35:02Z",
+          "source": "plugin:susu"
+        },
+        {
+          "url": "https://caiyun.139.com/m/i?2jQXndiQCgZkc",
+          "password": "",
+          "note": "沙丘：预言 Dune: Prophecy (2024)",
+          "datetime": "2024-11-18T14:34:46Z",
+          "source": "plugin:susu"
+        }
+      ],
+      "aliyun": [
+        {
+          "url": "https://www.alipan.com/s/YxLjkJnCyLj",
+          "password": "",
+          "note": "沙丘 Dune (1984)",
+          "datetime": "2026-11-08T20:31:22Z",
+          "source": "plugin:susu"
+        },
+        {
+          "url": "https://www.alipan.com/s/rDrz5Ay6mMX",
+          "password": "",
+          "note": "沙丘之子 Children of Dune (2003)",
+          "datetime": "2026-11-08T20:38:05Z",
+          "source": "plugin:susu"
+        },
+        {
+          "url": "https://www.aliyundrive.com/s/JHKXWdR6Tv4",
+          "password": "",
+          "note": "沙丘",
+          "datetime": "0001-01-01T00:00:00Z",
+          "source": "plugin:duoduo",
+          "images": ["https://pic1.imgyzzy.com/upload/vod/2022-03-21/202203211647862659.jpg"]
+        },
+        {
+          "url": "https://www.alipan.com/s/BxHcDJNyfA3",
+          "password": "",
+          "note": "沙丘2",
+          "datetime": "0001-01-01T00:00:00Z",
+          "source": "plugin:duoduo",
+          "images": ["https://pic1.imgyzzy.com/upload/vod/2024-03-04/17095302911.jpg"]
+        }
+      ],
+      "uc": [
+        {
+          "url": "https://drive.uc.cn/s/d03e04d065ca4?public=1",
+          "password": "",
+          "note": "沙丘2",
+          "datetime": "0001-01-01T00:00:00Z",
+          "source": "plugin:wanou",
+          "images": ["http://m.ykimg.com/050E00006694D92D7B50C0124EFA501A"]
+        },
+        {
+          "url": "https://drive.uc.cn/s/16b4d4586f8a4?public=1",
+          "password": "",
+          "note": "沙丘",
+          "datetime": "0001-01-01T00:00:00Z",
+          "source": "plugin:wanou",
+          "images": ["http://puui.qpic.cn/vcover_vt_pic/0/mzc00200tfjjhih1640075526661/0"]
+        },
+        {
+          "url": "https://drive.uc.cn/s/6ff803953ea14?public=1",
+          "password": "",
+          "note": "沙丘：预言",
+          "datetime": "0001-01-01T00:00:00Z",
+          "source": "plugin:duoduo",
+          "images": ["https://wsrv.nl/?url=https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2914725520.webp"]
+        },
+        {
+          "url": "https://drive.uc.cn/s/7adf6c95cf494",
+          "password": "",
+          "note": "沙丘",
+          "datetime": "0001-01-01T00:00:00Z",
+          "source": "plugin:muou",
+          "images": ["https://pic3.yzzyimages.com/upload/vod/2022-03-21/202203211647862659.jpg"]
+        },
+        {
+          "url": "https://drive.uc.cn/s/8e37ad73ff984?public=1",
+          "password": "",
+          "note": "沙丘",
+          "datetime": "0001-01-01T00:00:00Z",
+          "source": "plugin:muou",
+          "images": ["https://pic3.yzzyimages.com/upload/vod/2022-03-21/202203211647862659.jpg"]
+        },
+        {
+          "url": "https://drive.uc.cn/s/182c2cd15e314",
+          "password": "",
+          "note": "沙丘2",
+          "datetime": "0001-01-01T00:00:00Z",
+          "source": "plugin:muou",
+          "images": ["https://pic3.yzzyimages.com/upload/vod/2024-03-04/17095302911.jpg"]
+        }
+      ],
+      "baidu": [
+        {
+          "url": "https://pan.baidu.com/s/14JlqUx-1UprH1cnG7lYkoQ?pwd=32xb",
+          "password": "",
+          "note": "沙丘",
+          "datetime": "0001-01-01T00:00:00Z",
+          "source": "plugin:muou",
+          "images": ["https://pic3.yzzyimages.com/upload/vod/2022-03-21/202203211647862659.jpg"]
+        },
+        {
+          "url": "https://pan.baidu.com/s/1f9-FDgO7oYlR0N2p2g8UKw?pwd=vgi6",
+          "password": "",
+          "note": "沙丘2",
+          "datetime": "0001-01-01T00:00:00Z",
+          "source": "plugin:muou",
+          "images": ["https://pic3.yzzyimages.com/upload/vod/2024-03-04/17095302911.jpg"]
+        }
+      ],
+      "quark": [
+        {
+          "url": "https://pan.quark.cn/s/d9246db7152f",
+          "password": "",
+          "note": "【美剧】沙丘预言.全集",
+          "datetime": "2024-11-25T00:00:00Z",
+          "source": "plugin:jutoushe"
+        },
+        {
+          "url": "https://pan.quark.cn/s/b98c5e20dcd3",
+          "password": "",
+          "note": "沙丘 Dune (1984)",
+          "datetime": "2026-11-08T20:31:22Z",
+          "source": "plugin:susu"
+        },
+        {
+          "url": "https://pan.quark.cn/s/60321df58571",
+          "password": "",
+          "note": "沙丘之子 Children of Dune (2003)",
+          "datetime": "2026-11-08T20:38:05Z",
+          "source": "plugin:susu"
+        },
+        {
+          "url": "https://pan.quark.cn/s/96c58847c438",
+          "password": "",
+          "note": "沙丘 1-2部 Dune (2021/2024)",
+          "datetime": "2024-03-06T21:35:02Z",
+          "source": "plugin:susu"
+        },
+        {
+          "url": "https://pan.quark.cn/s/58ba49116046",
+          "password": "",
+          "note": "【电影】沙丘.1-2部",
+          "datetime": "2024-01-30T00:00:00Z",
+          "source": "plugin:jutoushe"
+        },
+        {
+          "url": "https://pan.quark.cn/s/4efe86519372",
+          "password": "",
+          "note": "沙丘2",
+          "datetime": "0001-01-01T00:00:00Z",
+          "source": "plugin:wanou",
+          "images": ["http://m.ykimg.com/050E00006694D92D7B50C0124EFA501A"]
+        }
+      ]
+    }
+  }
+}

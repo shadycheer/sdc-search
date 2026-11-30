@@ -1,0 +1,21 @@
+{
+  "name": "sdc-search",
+  "private": true,
+  "type": "module",
+  "description": "SDC Search：网盘资源搜索。自己的界面和中间层，后端用 fish2018/pansou。",
+  "scripts": {
+    "dev": "node server/dev.ts & pnpm --filter web dev",
+    "check": "biome check . && tsc -p server && pnpm --filter web exec tsc --noEmit",
+    "test": "node --test server/test/*.test.ts",
+    "build": "pnpm --filter web build"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "packageManager": "pnpm@10.7.0",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
