@@ -1,50 +1,25 @@
 /* SDC Search 自己的排版；颜色、字体、组件样式都来自 SDC UI */
 
-.num {
-  font-family: var(--sdc-font-mono);
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------- 顶栏：结果页把搜索框放在这里 ---------- */
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  height: 60px;
+/* 顶栏和正文用同一个版心，左右两条边对齐 */
+.wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
   padding: 0 20px;
-  border-bottom: 1px solid var(--sdc-line);
-  background: var(--sdc-bg);
-}
-.nav--home {
-  justify-content: flex-end;
-  border-bottom-color: transparent;
-}
-.nav__mark {
-  flex: none;
-  color: inherit;
-}
-.nav .search {
-  flex: 1;
-  max-width: 560px;
-}
-.nav .sdc-mode,
-.nav > :last-child {
-  margin-left: auto;
 }
 
 /* ---------- 搜索框：输入框和按钮连成一体，标签只留给读屏 ---------- */
 .search {
   display: flex;
+  flex: 1;
 }
 .search .sdc-field {
   flex: 1;
   min-width: 0;
 }
-.search label {
+.search label,
+.tabs legend {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -52,21 +27,61 @@
   clip-path: inset(50%);
 }
 .search .sdc-input {
+  height: var(--search-h, 36px);
   border-right: 0;
 }
 .search .sdc-btn {
   flex: none;
+  height: var(--search-h, 36px);
 }
-.nav .search .sdc-input,
-.nav .search .sdc-btn {
-  height: 36px;
+
+/* ---------- 顶栏 ---------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--sdc-line);
+  background: var(--sdc-bg);
+}
+.top--home {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 20px;
+  border-bottom: 0;
+}
+.top .wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 60px;
+}
+.top__mark {
+  flex: none;
+  color: inherit;
+}
+/* 搜索时顶栏下沿有一小段黑块一格一格地走 */
+.top__busy {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sdc-ink) 0 12.5%, transparent 0) 0 0 / 200% 100%;
+  animation: busy 1.6s steps(16) infinite;
+}
+@keyframes busy {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
 }
 
 /* ---------- 首页 ---------- */
 .home {
+  --search-h: 52px;
   max-width: 640px;
   margin: 0 auto;
-  padding: 16vh 20px 96px;
+  padding: 14vh 20px 96px;
 }
 .home__sub {
   margin: 14px 0 40px;
@@ -74,16 +89,13 @@
   font-size: 13px;
   color: var(--sdc-faint);
 }
-.home .sdc-input,
-.home .sdc-btn {
-  height: 52px;
+.home input {
+  padding: 0 16px;
   font-size: 16px;
 }
-.home .sdc-input {
-  padding: 0 16px;
-}
-.home .sdc-btn {
+.home [type="submit"] {
   padding: 0 28px;
+  font-size: 16px;
 }
 .recent {
   display: flex;
@@ -97,7 +109,7 @@
 .recent span {
   margin-right: 4px;
 }
-.recent button {
+.recent__item {
   height: 28px;
   padding: 0 10px;
   border: 1px solid var(--sdc-line);
@@ -106,119 +118,94 @@
   color: var(--sdc-soft);
   cursor: pointer;
 }
-.recent button:hover {
+.recent__item:hover {
   border-color: var(--sdc-ink);
   color: var(--sdc-ink);
 }
 
-/* ---------- 结果页：左边是数量和类型，右边是列表 ---------- */
+/* ---------- 结果页 ---------- */
 .page {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 32px 20px 96px;
+  padding-bottom: 96px;
 }
-.res {
-  display: grid;
-  grid-template-columns: 176px minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
+.page > .sdc-notice {
+  margin-top: 20px;
 }
-.rail {
-  position: sticky;
-  top: 92px;
-}
-.count {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  font-size: 13px;
-  line-height: 1;
+.blank {
+  margin: 48px 0;
   color: var(--sdc-soft);
 }
-.also {
-  margin: 14px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--sdc-faint);
-  overflow-wrap: anywhere;
-}
-.types {
-  display: grid;
-  margin: 28px 0 0;
-  padding: 0;
-  border: 0;
-  border-top: 1px solid var(--sdc-line);
-}
-.types legend {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-.types button {
+
+/* 类型：一排文字，选中的那个下面压一条线 */
+.tabs {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 36px;
-  padding: 0 10px;
+  gap: 24px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
   border: 0;
   border-bottom: 1px solid var(--sdc-line);
+}
+.tab {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
   background: none;
   font: inherit;
   font-size: 14px;
+  line-height: 46px;
   color: var(--sdc-soft);
   cursor: pointer;
 }
-.types button:hover {
-  background: var(--sdc-hover);
+.tab span {
+  font-family: var(--sdc-font-mono);
+  font-size: 12px;
+  color: var(--sdc-faint);
+}
+.tab:hover {
   color: var(--sdc-ink);
 }
-.types button[aria-pressed="true"] {
-  background: var(--sdc-ink);
-  color: var(--sdc-bg);
+.tab[aria-pressed="true"] {
+  border-bottom-color: var(--sdc-ink);
+  color: var(--sdc-ink);
+  font-weight: 500;
+}
+.also {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--sdc-faint);
 }
 
-.list > .sdc-notice {
-  margin-bottom: 16px;
-}
+/* 一条结果一行：标题在左，右边依次是提取码、网盘、日期、复制 */
 .hits {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--sdc-line);
 }
 .hit {
   display: flex;
   align-items: center;
-  gap: 16px;
-  min-height: 56px;
-  padding: 10px 8px 10px 12px;
+  gap: 20px;
+  min-height: 52px;
+  padding: 8px 0;
   border-bottom: 1px solid var(--sdc-line);
 }
-.hit:hover {
-  background: var(--sdc-surface);
-}
-.hit__type {
-  flex: none;
-  width: 40px;
-  font-size: 12.5px;
-  color: var(--sdc-faint);
-}
-.hit__type-inline {
-  display: none;
-}
-.hit__main {
+.hit__title {
   flex: 1;
   min-width: 0;
-}
-.hit__title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
   overflow-wrap: anywhere;
+  line-height: 1.5;
   color: var(--sdc-ink);
   text-decoration: none;
 }
@@ -227,147 +214,93 @@
   text-underline-offset: 3px;
 }
 .hit__title:visited {
-  color: var(--sdc-soft);
-}
-.hit__meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 6px 0 0;
-  font-size: 12.5px;
-  line-height: 1;
   color: var(--sdc-faint);
 }
-.hit__meta time {
-  font-family: var(--sdc-font-mono);
-}
-.hit__meta:not(:has(time, span:not(.hit__type-inline))) {
-  display: none;
-}
-.hit__pwd {
+.hit__meta {
   flex: none;
   display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 28px;
-  padding: 0 8px;
-  border: 1px dashed var(--sdc-line);
+  align-items: baseline;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--sdc-faint);
+}
+.hit__meta code,
+.hit__meta time {
+  font-family: var(--sdc-font-mono);
+  font-size: 12px;
+}
+.hit__meta code {
+  color: var(--sdc-soft);
+}
+.hit__copy {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
   background: none;
-  font: inherit;
-  font-size: 12.5px;
   color: var(--sdc-faint);
   cursor: pointer;
 }
-.hit__pwd b {
-  font-family: var(--sdc-font-mono);
-  font-weight: 500;
+.hit__copy:hover {
+  border-color: var(--sdc-line);
+  background: var(--sdc-surface);
   color: var(--sdc-ink);
-}
-.hit__pwd:hover {
-  border-color: var(--sdc-ink);
-}
-.hit > .sdc-btn {
-  flex: none;
 }
 .more {
   display: flex;
   justify-content: center;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
-/* ---------- 等待和没搜到 ---------- */
-.scan,
-.empty {
-  padding: 8vh 0;
+/* 等结果时先把版面的样子占出来：上面空出类型那一排，下面每条一行 */
+.wait {
+  margin-top: 48px;
+  border-top: 1px solid var(--sdc-line);
 }
-.scan p,
-.empty p {
-  margin: 0 0 6px;
+.wait i {
+  display: block;
+  box-sizing: content-box;
+  height: 14px;
+  padding: 19px 0;
+  background: var(--sdc-cell) content-box;
+  box-shadow: 100vw 0 0 0 transparent;
 }
-.empty .sdc-pixel {
-  margin-bottom: 20px;
-}
-.scan__cells {
-  display: flex;
-  gap: 3px;
-  margin-bottom: 20px;
-}
-.scan__cells i {
-  width: 10px;
-  height: 10px;
-  background: var(--sdc-cell);
-  animation: scan 1.44s steps(1) infinite;
-}
-@keyframes scan {
-  0%,
-  25% {
+
+@media (prefers-reduced-motion: reduce) {
+  .top__busy {
+    animation: none;
     background: var(--sdc-ink);
   }
-  25.01%,
-  100% {
-    background: var(--sdc-cell);
-  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .scan__cells i {
-    animation: none;
+@media (max-width: 560px) {
+  .wrap {
+    padding: 0 14px;
   }
-}
-
-@media (max-width: 760px) {
-  .nav {
+  .top .wrap {
     gap: 12px;
-    padding: 0 12px;
   }
-  .page {
-    padding-top: 20px;
+  .top .wrap > :last-child {
+    display: none;
   }
-  .res {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-  .rail {
-    position: static;
-  }
-  .types {
-    display: flex;
-    margin-top: 16px;
-    overflow-x: auto;
-    border: 1px solid var(--sdc-line);
-  }
-  .types button {
-    flex: none;
-    gap: 8px;
-    border-bottom: 0;
-    border-right: 1px solid var(--sdc-line);
+  .tabs {
+    gap: 20px;
   }
   .hit {
     flex-wrap: wrap;
-    gap: 8px 12px;
-    padding: 12px 4px;
+    gap: 4px 12px;
+    padding: 12px 0;
   }
-  .hit__type {
-    display: none;
-  }
-  .hit__type-inline {
-    display: inline;
-  }
-  .hit .hit__meta {
-    display: flex;
-  }
-  .hit__main {
+  .hit__title {
     flex-basis: 100%;
   }
-  .hit > .sdc-btn {
-    margin-left: auto;
+  .hit__meta {
+    flex: 1;
+    gap: 12px;
   }
   .home {
     padding-top: 9vh;
-  }
-}
-@media (max-width: 480px) {
-  .nav .sdc-mode,
-  .nav > :last-child {
-    display: none;
   }
 }

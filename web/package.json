@@ -7,7 +7,7 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@shadycheer/sdc-ui": "git+ssh://git@github.com/shadycheer/sdc-ui.git#v0.5.0",
+    "@shadycheer/sdc-ui": "git+ssh://git@github.com/shadycheer/sdc-ui.git#v0.6.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
