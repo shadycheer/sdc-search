@@ -9,7 +9,9 @@ export interface Source {
 interface Upstream {
   code: number;
   message?: string;
-  data?: { merged_by_type?: Record<string, { url: string; password?: string; note?: string; datetime?: string; source?: string }[]> };
+  data?: {
+    merged_by_type?: Record<string, { url: string; password?: string; note?: string; datetime?: string; source?: string }[]>;
+  };
 }
 
 /** 上游盘搜后端（fish2018/pansou）：原样部署，我们只调它的搜索接口。 */
@@ -27,8 +29,9 @@ export function pansou(base: string, fetcher: typeof fetch = fetch): Source {
           url: r.url,
           password: r.password ?? '',
           title: r.note ?? '',
-          // 上游不知道时间时给的是公元 1 年
-          time: r.datetime && !r.datetime.startsWith('0001') ? r.datetime : '',
+          // 上游不知道时间时，有的给公元 1 年，有的给它自己抓取的那一刻（还可能标错时区，落在未来）。
+          // 所以一天之内的时间都不可信，当作不知道
+          time: r.datetime && !r.datetime.startsWith('0001') && Date.parse(r.datetime) < Date.now() - 86_400_000 ? r.datetime : '',
           source: r.source ?? 'pansou',
         })),
       );
